@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fade Text to Image</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .text {
+    position: absolute;
+    font-family: 'Poppins', sans-serif;
+    font-size: 48px;
+    color: black;
+    opacity: 0;
+    animation: textFade 6s forwards;
+  }
+
+  .image {
+    position: absolute;
+    width: 80vw;      /* 👈 smaller than full screen */
+    height: 80vh;
+    object-fit: contain;
+    opacity: 0;
+    animation: imageFade 2s forwards;
+    animation-delay: 6s;
+  }
+
+  @keyframes textFade {
+    0%   { opacity: 0; }
+    20%  { opacity: 1; }
+    60%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes imageFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="text">Automatic Replies Mock-Up (Taheem)</div>
+
+  <img class="image" src="image.png" alt="Image">
+
+</body>
+</html>
